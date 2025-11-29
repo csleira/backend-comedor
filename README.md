@@ -1,4 +1,4 @@
-# 🥤 API de Gestión de Comedor
+# 🥤 API de Gestión de Comedor version 1.1
 
 Proyecto backend desarrollado con **JavaScript**, **Node.js**, **Express** y **PostgreSQL**.  
 Permite gestionar usuarios y bebidas (Drinks) a través de endpoints REST, validados con **Zod** y protegidos con autenticación **JWT**.
@@ -35,7 +35,17 @@ Asegúrate de tener instalados en tu sistema:
 
 Este proyecto se distribuye bajo la licencia MIT.
 
+✨ Actuaizaciones
 
+15/11/2025 - 16/11/2025
+- Se agrega el router indexRouter, para manejar las versiones de /api la inicio
+- Se agrega el router authRouter para manejar lo endpoints /auth, login, logout y registro y se separan de /user
+- Se agrega la dependencia cross-env para pasar variables de entorno mediante scripts
+- El config.js pasa a ser config/environment.js donde mediante el esquema envrionment.schema.js (zod) se controlan y parsean las variables de entorno devolviendo todo en un objeto env.
+- El archivo db.js pasa a ser database/postgres.js
+- Se agrega un middleware global para manejo de errores en app
+- Se agrega la clase Logger para generar un aviso personalizado con el detalle del error ,en ves del console
+- Se agrega la funcion Token(), pero NO se implementa
 
 
 

@@ -1,0 +1,69 @@
+# DOCKER-COMPOSE.YML: Sirve para definir y ejecutar múltiples contenedores Docker como un solo proyecto.
+#   En vez de arrancar contenedores manualmente con muchos comandos docker run, docker-compose te permite describir 
+#   toda tu aplicación (servicios, redes, volúmenes, variables, puertos, etc.) en un único archivo y levantarlo 
+#   con un solo comando: docker-compose up
+#   Permite, orquestar varios contenedores, un backend (Node, Django, etc.), una base de datos (MySQL, Postgres…),
+#   un frontend, un proxy como Nginx con docker-compose los defines todos y se levantan juntos.
+#   En el docker-compose.yml puedes especificar: puertos, variables de entorno, volúmenes, redes, dependencias entre servicios
+# ports: “Cuando entre una conexión al puerto 8080 de mi máquina (HOST), envíala al puerto 80 del contenedor.”
+version: "1.0"
+
+services:
+  # Contenedor de PostgreSQL
+  postgres_docker:
+    image: postgres:15
+    container_name: postgres_docker
+    environment:
+      POSTGRES_USER: dockeruser
+      POSTGRES_PASSWORD: dockerpass
+      POSTGRES_DB: dockerdb
+    ports:
+      - "5000:5432"      # Host 5000 -> Contenedor 5432
+    volumes:
+      - postgres_docker_data:/var/lib/postgresql/data
+    restart: always
+    networks:
+    - backend_net   # Para Node
+
+  # Contenedor de Node.js API
+  api_docker:
+    build: .
+    container_name: api_docker
+    environment:
+      APP_PORT: 3000
+      APP_DOMAIN: localhost
+      NODE_ENV: production
+      DEPLOY_ENV: docker
+      DB_ENGINE: postgres
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_DATABASE: comedor
+      DB_USER: admin
+      DB_PASSWORD: X3AfOZgW1w2i22wWCbsyn4Vz30k0
+      SECRET_KEY: 46cf5c62
+      BCRYPT_SALT_ROUNDS: 10
+      JWT_ACCESS_SECRET_KEY: 347c96cf5319cdbbae6ccf659299d6ed
+      JWT_ACCESS_EXPIRES_IN: 1h
+      JWT_REFRESH_SECRET_KEY: 347c96cf5319cdbbae6ccf659299d6ed
+      JWT_REFRESH_EXPIRES_IN: 1h
+      TWO_FACTOR_CODE_TTL_MINUTES: 15
+      UPLOAD_DIR_IMAGES: public/uploads/images
+      UPLOAD_DIR_DOCS: public/uploads/docs
+      UPLOAD_PATH_IMAGES: /uploads/images
+      UPLOAD_PATH_DOCS: /uploads/docs
+    ports:
+      - "5001:3000"      # Host 5001 -> Contenedor 3000
+    depends_on:
+      - postgres_docker # se levanta despues de el contenedor de postgres
+    restart: always
+    networks:
+      - backend_net  # Para Postgres
+
+# Volumen para persistir datos de Postgres
+volumes:
+  postgres_docker_data:
+
+# Red para que los contenedores se comuniquen internamente
+networks:
+  backend_net:
+    driver: bridge

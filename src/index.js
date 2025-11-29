@@ -1,43 +1,37 @@
-import express from "express";               // Importa el paquete express
-import morgan from 'morgan'                  // Para ver las peticiones en consola
-import cookieParser from "cookie-parser";    // Midleware para parser las cookie
-import cors from "cors";                     // Middleware para controlar que dominios acceden a la API 
-import { testDBConnection } from "./db.js";
-
-import { APP_PORT } from './config.js';      // Importa las variables del archivo CONFIG
-
-import userRouter from './routes/user.routes.js';
-import drinkRouter from './routes/drink.routes.js';
+import { createApp } from './app.js';           // Importa  la funcion para crear la app
+import env from './config/environment.js';      // Importa las variables del archivo environment.js
+import { logger } from './utils/logger.js';     // Importa la funcion logger 
+import { testDBConnection } from "./database/postgresql.js";   // Importa la funcion para ver el estado del servidor de BD
 
 
-const app = express();
+const app = createApp();
 
-// Deshabilita el envio de la version en la respuesta del servidor
-app.disable('x-powered-by');
+// Defino la funcion para arrancar el servidor que controle si el servidor de BD esta ok
+async function startServer() {
 
-// Usar cors con la config. por defecto permite todos los dominios
-app.use(cors());
-app.use(morgan('dev'));
-app.use(express.json()); 
-app.use(cookieParser());
-
-//Todos los recursos que sean User se indentifican con /users
-app.use('/users', userRouter);
-//Todos los recursos que sean Drinks se indentifican con /drinks
-app.use('/drinks', drinkRouter);
-
-
-// Test de BD
-(async () => {
-  const dbOK = await testDBConnection();
-  if (!dbOK) {
-    console.error('⚠️ Abortando: no se pudo conectar a la BD.');
-    process.exit(1);
+  try {
+     const dbOK = await testDBConnection();
+      if (dbOK) {
+          app.listen(env.app.port, () => {
+            logger.info('🚀 Servidor corriendo' , {
+            url: `http://${env.app.domain}:${env.app.port}`,
+            environment: env.app.environment,
+          })
+        });
+      } else {
+          logger.error('⚠️ El servidor de BD no responde', {})
+          process.exit(1);
+      }
+  } catch (error) {
+      logger.error('💥 Error no controlado al incial el servidor' , { error })
+      process.exit(1);
   }
-})();
 
-app.listen(APP_PORT, () => {
-    console.log(`🚀 El servidor esta escuchando en el puerto http://localhost:${APP_PORT}`);
-});
+};
+
+// Llama a la funcion para inciar el servicio si no hay errores
+startServer();
+
+
 
 

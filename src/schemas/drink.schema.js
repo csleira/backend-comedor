@@ -10,8 +10,13 @@ export const createDrinkSchema = z.object({
     .min(1, "El tamaño es obligatorio"),
   type: z.string()
     .min(1, "El tipo es obligatorio"),
+  image_url: z
+     .url("La imagen debe ser una URL válida")
+     .optional()
+     .nullable(),
   enabled: z.boolean()
-    .optional()
+      .default(true)
+      .optional()
 });
 
 // Define un esquema para validar los datos actualizados User, que lo utiliza el middleware validateBody 
@@ -28,6 +33,10 @@ export const updateDrinkSchema = z.object({
   type: z.string()
     .min(1, "El tipo es obligatorio")
     .optional(),
+  image_url: z
+        .url("La imagen debe ser una URL válida")
+        .optional()
+        .nullable(),
   enabled: z.boolean()
     .optional()
 });

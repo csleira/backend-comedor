@@ -1,4 +1,5 @@
-import { dbPool } from "../../db.js";
+import { dbPool } from "../../database/postgresql.js";
+import {logger} from '../../utils/logger.js'; // Importa la funcion logger 
 import { v4 as uuidv4 } from 'uuid';  // Dependencia UUID v4 para ID
 
 export class UserModel {
@@ -9,7 +10,7 @@ export class UserModel {
             const result = await dbPool.query("SELECT id, name, username, email, role, enabled, created_at, updated_at FROM users ORDER BY username ASC");
             return result.rows;
         } catch (error ) {
-            console.error ('❌ Error en el modelo al buscar usuarios: ', error)
+            logger.warning('⚠️ Error en el modelo al buscar usuarios: ', { error })
         throw error;
         }		
     }
@@ -25,7 +26,7 @@ export class UserModel {
                 return null;
             }
         } catch (error) {
-            console.error ('❌ Error en el modelo al buscar un usuario por Id: ', error)
+            logger.warning('⚠️ Error en el modelo al buscar un usuario por Id: ', { error })
           throw error;
         }
     }
@@ -41,7 +42,7 @@ export class UserModel {
                 return null;
             }
         } catch (error) {
-            console.error ('❌ Error en el modelo al buscar un usuario por el correo: ', error)
+            logger.warning('⚠️ Error en el modelo al buscar un usuario por el correo: ', { error })
             throw error;
         }
     }
@@ -60,7 +61,7 @@ export class UserModel {
             return null;
             }
         } catch (error) {
-            console.error ('❌ Error en el modelo al crear usuario: ', error)
+            logger.warning('⚠️ Error en el modelo al crear usuario: ', {error})
             throw error;
         }
     }
@@ -79,7 +80,7 @@ export class UserModel {
                 return null;
             }
         } catch (error) {
-            console.error ('❌ Error en el modelo al actualizar usuario: ', error)
+            logger.warning('⚠️ Error en el modelo al actualizar usuario: ', {error})
             throw error;
         }	
     }
@@ -98,7 +99,7 @@ export class UserModel {
         	    return null;
             } 
         } catch (error) {
-            console.error ('❌ Error en el modelo al borrar usuario: ', error)
+            logger.warning('⚠️ Error en el modelo al borrar usuario: ', {error})
             throw error;
 	    }
     }
@@ -114,7 +115,7 @@ export class UserModel {
                 return false;
             }
         } catch (error) {
-            console.error ('❌ Error en el modelo al buscar usuario y correo: ', error)
+            logger.warning('⚠️ Error en el modelo al buscar usuario y correo: ', {error})
             throw error;
         }
     }
@@ -131,7 +132,7 @@ export class UserModel {
                 return null;
             }
         } catch (error) {
-            console.error ('❌ Error en el modelo al loguear usuario: ', error)
+            logger.warning('⚠️ Error en el modelo al loguear usuario: ', {error})
             throw error;
         }
     }

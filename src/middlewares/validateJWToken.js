@@ -3,9 +3,10 @@
 // Cada ENDPOINT debe controlar los datos para permitir o no el ingreso:
 // si no hay token->No esta logueado, no se permite el acceso
 // si el rol pasado por cookie, es inferior tampoco se permite el acceso 
+// 26.11.25 Se cambia la variable de entorno por env.security.jwtAccessSecretKey
 
 import jwt from "jsonwebtoken";
-import { JWT_SECRET_KEY } from "../config.js";
+import env from "../config/environment.js";
 
 export const ValidateJWToken = () => (req, res, next) => {
   const token = req.cookies.access_token;
@@ -15,7 +16,7 @@ export const ValidateJWToken = () => (req, res, next) => {
   }
 
   try {
-      const data = jwt.verify(token, JWT_SECRET_KEY);
+      const data = jwt.verify(token, env.security.jwtAccessSecretKey);
       req.user = data;
       next();
     } catch (error) {
