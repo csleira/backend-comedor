@@ -14,13 +14,14 @@ services:
     image: postgres:15
     container_name: postgres_docker
     environment:
-      POSTGRES_USER: dockeruser
-      POSTGRES_PASSWORD: dockerpass
-      POSTGRES_DB: dockerdb
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: X3AfOZgW1w2i22wWCbsyn4Vz30k0
+      POSTGRES_DB: comedor
     ports:
       - "5000:5432"      # Host 5000 -> Contenedor 5432
     volumes:
       - postgres_docker_data:/var/lib/postgresql/data
+      - ./database/postgresql:/docker-entrypoint-initdb.d  # Crea las tablas y carga los datos de prueba
     restart: always
     networks:
     - backend_net   # Para Node
@@ -35,7 +36,7 @@ services:
       NODE_ENV: production
       DEPLOY_ENV: docker
       DB_ENGINE: postgres
-      DB_HOST: localhost
+      DB_HOST: postgres_docker # El nombre del servicio postgres_docker actúa como hostname dentro de la red Docker. NO usar localhost xq se referencia a si mismo
       DB_PORT: 5432
       DB_DATABASE: comedor
       DB_USER: admin
@@ -55,7 +56,7 @@ services:
       - "5001:3000"      # Host 5001 -> Contenedor 3000
     depends_on:
       - postgres_docker # se levanta despues de el contenedor de postgres
-    restart: always
+    restart: no  # always
     networks:
       - backend_net  # Para Postgres
 

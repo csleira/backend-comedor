@@ -3,7 +3,7 @@ import z from 'zod'
 // Define un esquema para validar los datos Environment (.env), que lo utiliza el environment.js del config 
 export const createEnvSchema = z.object({
     NODE_ENV: z.enum(['development','staging','production']).default('development'),
-    DEPLOY_ENV: z.enum(['docker','server']).default('docker'),
+    DEPLOY_ENV: z.enum(['docker','server','localhost']).default('docker'),
     APP_PORT: z.coerce.number().int().min(1024).max(65535).default(3000),
     APP_DOMAIN: z.string().default('localhost'),
     DB_ENGINE: z.enum(['postgres','mongo','mysql','mssql']).default('postgres'),

@@ -13,7 +13,10 @@ export function createApp() {
     app.disable('x-powered-by');
 
     // Usar cors con la config. por defecto permite todos los dominios
-    app.use(cors());
+    app.use(cors({
+        origin: true, // permite cualquier origen
+        credentials: true
+    }));
     app.use(morgan('dev'));
     app.use(express.json()); 
     app.use(cookieParser());

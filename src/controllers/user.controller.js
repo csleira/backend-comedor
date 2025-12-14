@@ -2,6 +2,7 @@
 // 22.11.25 se cambia el return del error por el middleware errorHandler
 // 23.11.25 se cambia en la funcion login las variables de estado env.security.jwtAccessSecretKey, env.security.jwtAccessExpiresIn
 // 23.11.25 se agrega a la respuesta de login la fecha de expiracion del token y para eso se intala la libreria ms
+// 12.12.25 se agregan los datos del user a la respuesta del loginuser
 
 import { UserModel } from "../models/postgresql/user.model.js";
 import jwt from "jsonwebtoken";
@@ -170,7 +171,17 @@ export class UserController {
                         const expiresAt = Date.now() + (ms(env.security.jwtAccessExpiresIn));
                         const expireDate = new Date(expiresAt).toLocaleString();
 
-                        return res.status(200).json( { message: "Login correcto", access_token, expires_at: expireDate }) ;
+                        return res.status(200).json( { 
+                            message: "Login correcto", 
+                            access_token, 
+                            expires_at: expireDate,
+                            user: {
+                                id: user.id,
+                                username: user.username,
+                                role: user.role,
+                                email: user.email
+                            }
+                        } ) ;
                     } else {
                         return res.status(404).json( {message: "Credenciales invalidas"} );
                     }

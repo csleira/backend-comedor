@@ -14,7 +14,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "cross-env NODE_ENV=production DEPLOY_ENV=server node src/index.js",
-    "dev": "cross-env NODE_ENV=development nodemon src/index.js",
+    "dev": "cross-env NODE_ENV=development DEPLOY_ENV=localhost nodemon src/index.js",
     "docker": "cross-env NODE_ENV=production DEPLOY_ENV=docker node src/index.js"
   },
   "dependencies": {
