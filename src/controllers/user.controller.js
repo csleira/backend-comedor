@@ -225,4 +225,4 @@ export class UserController {
         }
     }
 
-}  // Fin de la clase
+}  // Fin de la clase     
